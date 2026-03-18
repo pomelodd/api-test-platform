@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s http://localhost:5000/api/dashboard/stats)",
+      "Bash(curl -s -X POST http://localhost:5000/api/captures/import -H \"Content-Type: application/json\" -d '[:*)",
+      "Bash(curl -s -X POST http://localhost:5000/api/captures/normalize)",
+      "Bash(curl -s http://localhost:5000/api/schemas)",
+      "Bash(python -c \"import sys,json; schemas=json.load\\(sys.stdin\\); [print\\(f''''id={s[\"\"id\"\"]} {s[\"\"method\"\"]} {s[\"\"path\"\"]} status={s[\"\"status\"\"]}''''\\) for s in schemas]\")",
+      "Bash(curl -s -X POST http://localhost:5000/api/settings/test-connection)",
+      "Bash(curl -s -X POST http://localhost:5000/api/schemas/analyze-all)",
+      "Bash(for id:*)",
+      "Bash(do echo:*)",
+      "Bash(python -c \"import sys,json; r=json.load\\(sys.stdin\\); print\\(f''''created={r.get\\(\"\"created\"\",\"\"err\"\"\\)} {r.get\\(\"\"error\"\",\"\"\"\"\\)}''''\\)\" done)",
+      "Bash(curl -s http://localhost:5000/api/test-cases)",
+      "Bash(python -c \":*)",
+      "Bash(curl -s http://localhost:5000/api/test-runs/2)",
+      "Bash(curl -s \"http://localhost:5000/api/test-cases?schema_id=6\")",
+      "Bash(curl -s http://localhost:5000/api/test-runs/2 -o \"C:/temp/run2.json\")",
+      "Bash(curl -s http://localhost:5000/api/test-runs/2 -o \"$USERPROFILE/run2.json\")",
+      "Bash(curl -s \"http://localhost:5000/api/test-cases\" -o \"$USERPROFILE/cases.json\")",
+      "Bash(python \"$USERPROFILE/analyze.py\")",
+      "Bash(curl -sv http://localhost:5000/api/captures)",
+      "Bash(curl -s http://localhost:5000/api/test-runs/3)",
+      "Bash(curl -s http://localhost:5000/api/test-runs/3 -o \"$USERPROFILE/run3.json\")"
+    ]
+  }
+}

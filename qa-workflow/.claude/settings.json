@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/hook_requirements_notify.py",
+            "statusMessage": "检查需求文档...",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
