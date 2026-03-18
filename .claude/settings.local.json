@@ -21,7 +21,28 @@
       "Bash(python \"$USERPROFILE/analyze.py\")",
       "Bash(curl -sv http://localhost:5000/api/captures)",
       "Bash(curl -s http://localhost:5000/api/test-runs/3)",
-      "Bash(curl -s http://localhost:5000/api/test-runs/3 -o \"$USERPROFILE/run3.json\")"
+      "Bash(curl -s http://localhost:5000/api/test-runs/3 -o \"$USERPROFILE/run3.json\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173)",
+      "Bash(curl -s http://127.0.0.1:5000/api/schemas)",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(f''''schemas: {len\\(d\\)}, statuses: {set\\(x[\"\"status\"\"] for x in d\\)}''''\\)\")",
+      "Bash(curl -s \"http://127.0.0.1:5000/api/test-cases\")",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(f''''cases: {len\\(d\\)}, categories: {set\\(x[\"\"category\"\"] for x in d\\)}''''\\)\")",
+      "Bash(node -e \"require\\(''''playwright''''\\)\")",
+      "Bash(npx playwright:*)",
+      "Bash(pip show:*)",
+      "Bash(python -m playwright --version)",
+      "Bash(python qa-workflow/scripts/frontend_test.py)",
+      "Bash(python -X utf8 qa-workflow/scripts/frontend_test.py)",
+      "Bash(python -X utf8 qa-workflow/scripts/frontend_retest.py)",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(d.get\\(''''version'''',''''unknown''''\\)\\)\")",
+      "Bash(curl -s http://127.0.0.1:5000/api/settings)",
+      "Bash(python -m json.tool)",
+      "Bash(curl -s -X POST http://127.0.0.1:5000/api/captures/normalize)",
+      "Bash(curl -s -X POST http://127.0.0.1:5000/api/schemas/analyze-all)",
+      "Bash(curl -s \"http://127.0.0.1:5000/api/test-cases?schema_id=43\")",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(f''''schema 43 cases: {len\\(d\\)}''''\\)\" curl -s http://127.0.0.1:5000/api/dashboard/stats)",
+      "Bash(ls d:/claudework/api-test-platform/backend/*.db)",
+      "Bash(python -X utf8 -c \":*)"
     ]
   }
 }
